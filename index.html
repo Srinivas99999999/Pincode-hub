@@ -315,6 +315,25 @@
 </main>
 
 <script>
+        window.onload = function() {
+        fetchLiveCricketTicker();
+    };
+
+    async function fetchLiveCricketTicker() {
+        const tickerBox = document.getElementById('liveScoreTicker');
+        try {
+            const response = await fetch('https://api.cricapi.com/v1/currentMatches?apikey=c4873491-41b9-4a46-8860-2391b4b0e5bc&offset=0');
+            const data = await response.json();
+            if (data && data.status === "success" && data.data && data.data.length > 0) {
+                let match = data.data[0];
+                tickerBox.innerHTML = `🔥 ${match.name} <br> 📌 స్టేటస్: ${match.status}`;
+            } else {
+                tickerBox.innerHTML = "🏏 ప్రస్తుతం లైవ్ మ్యాచ్‌లు ఏవీ లేవు. మీరు కింద ఉన్న రన్-రేట్ కాలిక్యులేటర్ ద్వారా లెక్కలు వేసుకోవచ్చు!";
+            }
+        } catch (e) {
+            tickerBox.innerHTML = "🏏 రన్-రేట్ కాలిక్యులేటర్ మరియు ల్యాండ్ కాలిక్యులేటర్ టూల్స్ సిద్ధంగా ఉన్నాయి. ఉపయోగించండి!";
+        }
+    }
     const teluguMap = {
         "ఖమ్మం": "Khammam", "కొత్తగూడెం": "Kothagudem", "పాల్వంచ": "Palwancha", "ములుకలపల్లి": "Mulakalapalli",
         "హైదరాబాద్": "Hyderabad", "విజయవాడ": "Vijayawada", "విశాఖపట్నం": "Visakhapatnam", "తెలంగాణ": "Telangana",
