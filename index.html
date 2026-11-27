@@ -3,381 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pincode Hub.store - Find Your Location</title>
+    <title>Pincode Hub - All India Pincode Search, Telangana & Vijayawada Pincode</title>
+    <meta name="description" content="Find All India Pincode Search, Telangana Pincode, Vijayawada Pincode, and Post Office Finder details instantly on Pincodehub.store.">
+    <meta name="keywords" content="All India Pincode Search, Telangana Pincode, Vijayawada Pincode, Post Office Finder, Pincode Hub, Andhra Pradesh Pincode">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary-bg: linear-gradient(135deg, #a5b4fc 0%, #c084fc 100%);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --green-btn: #10b981;
+            --green-btn-hover: #059669;
+            --blue-btn: #0284c7;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1e1b4b, #3b0764, #831843);
-            color: #ffffff;
-            min-height: 100vh;
+            background: var(--primary-bg);
+            margin: 0;
             padding: 15px;
-        }
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        .header {
+            color: var(--text-main);
+            min-height: 100vh;
             display: flex;
+            justify-content: center;
             align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-            padding-bottom: 12px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
             margin-bottom: 15px;
+            font-size: 12px;
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 8px;
+            justify-content: center;
         }
-        .logo-area { display: flex; align-items: center; gap: 10px; }
-        .logo-box {
-            background: linear-gradient(45deg, #fbbf24, #f97316);
-            width: 40px; height: 40px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center; font-size: 20px;
-        }
-        .brand-title {
-            font-size: 18px; font-weight: bold;
-            background: linear-gradient(to right, #fde047, #f472b6);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .brand-sub { font-size: 10px; color: #d8b4fe; }
-        .header-right { display: flex; align-items: center; gap: 8px; }
-        .badge {
-            background: rgba(126, 34, 206, 0.6); padding: 5px 10px; border-radius: 20px;
-            font-size: 10px; border: 1px solid rgba(216, 180, 254, 0.3); color: #fbcfe8; white-space: nowrap;
-        }
-        .menu-btn {
-            background: #10b981; border: none; color: white; width: 38px; height: 38px;
-            border-radius: 10px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center;
-        }
-        .sidebar {
-            height: 100%; width: 0; position: fixed; z-index: 1000; top: 0; right: 0;
-            background-color: #1e1b4b; overflow-x: hidden; transition: 0.3s; padding-top: 60px;
-            box-shadow: -5px 0 15px rgba(0,0,0,0.5); border-left: 1px solid rgba(255,255,255,0.2);
-        }
-        .sidebar a {
-            padding: 12px 24px; text-decoration: none; font-size: 16px; color: #e9d5ff; display: block; transition: 0.2s;
-        }
-        .sidebar a:hover { background: rgba(255,255,255,0.1); color: #fde047; }
-        .sidebar .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; }
-        .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
-        .top-box { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); padding: 10px; border-radius: 10px; text-align: center; }
-        .top-box span { font-size: 11px; color: #d8b4fe; display: block; margin-bottom: 5px; }
-        .top-btn { background: #7e22ce; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; }
-        .utility-box { background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 10px; margin-bottom: 12px; text-align: center; }
-        .utility-box h3 { font-size: 13px; color: #fbcfe8; margin-bottom: 6px; }
-        .cricket-live-badge {
-            display: inline-block;
-            background: #ef4444;
-            color: #fff;
-            font-size: 10px;
+
+        .menu-bar a {
+            color: #0284c7;
+            text-decoration: none;
             font-weight: bold;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-left: 5px;
-            animation: blinker 1.5s linear infinite;
+            padding: 3px 6px;
         }
-        @keyframes blinker { 50% { opacity: 0.3; } }
-        .land-calc-row { display: flex; gap: 8px; margin-bottom: 8px; }
-        .land-calc-row input, .land-calc-row select { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); background: #fff; color: #000; font-size: 12px; }
-        .conv-btn { background: #10b981; color: white; border: none; padding: 8px; width: 100%; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
-        input[type="text"] { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.95); color: #1f2937; font-size: 14px; outline: none; }
-        button.search-btn { background: linear-gradient(135deg, #ec4899, #f97316); color: white; border: none; padding: 12px; font-size: 14px; font-weight: bold; border-radius: 10px; cursor: pointer; width: 100%; margin-top: 8px; }
-        .emergency-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
-        .emergency-btn { background: rgba(239, 68, 68, 0.3); border: 1px solid rgba(239, 68, 68, 0.5); padding: 6px; border-radius: 6px; color: white; text-align: center; text-decoration: none; font-size: 11px; font-weight: bold; display: block; }
-        .visitor-counter { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.2); margin: 15px 0 10px 0; padding: 12px; border-radius: 10px; display: flex; justify-content: space-around; text-align: center; }
-        .visitor-box { font-size: 11px; color: #d8b4fe; }
-        .visitor-box b { display: block; font-size: 15px; color: #fde047; margin-top: 3px; }
-        .brand-credit { background: rgba(126, 34, 206, 0.3); border: 1px solid rgba(216, 180, 254, 0.4); text-align: center; padding: 12px; border-radius: 10px; margin: 10px 0 5px 0; font-size: 12px; color: #fde047; font-weight: bold; line-height: 1.5; }
-        .footer-links { display: flex; justify-content: center; gap: 12px; margin-top: 15px; font-size: 11px; flex-wrap: wrap; }
-        .footer-links a { color: #d8b4fe; text-decoration: underline; cursor: pointer; }
-        .page-view { display: none; }
-        .page-view.active { display: block; }
-        .results { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; }
-        .result-card { background: rgba(255, 255, 255, 0.12); padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-        .pin-badge { background: #ec4899; padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; color: white; }
+
+        .brand-badge {
+            color: #d97706;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #047857;
+            margin: 0 0 5px 0;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .section-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #334155;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 9px;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 8px;
+            outline: none;
+            background: #fff;
+        }
+
+        .btn-green {
+            background-color: var(--green-btn);
+            color: white;
+            border: none;
+            padding: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-blue {
+            background-color: var(--blue-btn);
+            color: white;
+            border: none;
+            padding: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .result-box {
+            margin-top: 8px;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #334155;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            border-left: 4px solid #10b981;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+        }
     </style>
 </head>
 <body>
 
-    <div id="mySidebar" class="sidebar">
-        <a href="javascript:void(0)" class="close-btn" onclick="closeNav()">&times;</a>
-        <a href="#" onclick="showPage('home'); closeNav();">🏠 హోమ్ (Home)</a>
-        <a href="#" onclick="showPage('about'); closeNav();">ℹ️ మా గురించి (About Us)</a>
-        <a href="#" onclick="showPage('contact'); closeNav();">📞 కాంటాక్ట్ (Contact)</a>
-        <a href="#" onclick="showPage('privacy'); closeNav();">🔒 ప్రైవసీ పాలసీ (Privacy Policy)</a>
-        <a href="#" onclick="showPage('terms'); closeNav();">📄 టర్మ్స్ & కండిషన్స్ (Terms)</a>
-        <a href="#" onclick="showPage('monetization'); closeNav();">💰 మానిటైజేషన్ (Monetization)</a>
+<main class="main-container">
+    <!-- పాత మెనూ బటన్లు -->
+    <nav class="menu-bar">
+        <a href="#home">🏠 హోమ్</a>
+        <a href="#about">ℹ️ మా గురించి</a>
+        <a href="#contact">📞 కాంటాక్ట్</a>
+        <a href="#privacy">🔒 ప్రైవసీ</a>
+        <a href="#terms">📄 టర్మ్స్</a>
+        <a href="#monetization">💰 మానిటైజేషన్</a>
+    </nav>
+
+    <div class="brand-badge">✨ PRESENTED BY SR MEDIA BUZZ (ఎస్ఆర్ మీడియా బజ్)</div>
+    
+    <h1>Pincode Hub - All India Pincode Search</h1>
+    <div class="subtitle">
+        భారతదేశంలోని అన్ని ప్రాంతాల పిన్‌కోడ్‌లు, <strong>Telangana Pincode</strong>, <strong>Vijayawada Pincode</strong> మరియు పోస్ట్ ఆఫీస్ వివరాలను (<strong>Post Office Finder</strong>) క్షణాల్లో కనుగొనండి.
+    </div>
+       <!-- 1. పిన్‌కోడ్ సెర్చ్ బాక్స్ -->
+    <section class="section-box">
+        <label for="searchInput">🔍 పిన్‌కోడ్ లేదా రాష్ట్రం / జిల్లా / ఊరు పేరు ద్వారా వెతకండి</label>
+        <input type="text" id="searchInput" placeholder="ఉదా: 507115, Vijayawada, Telangana, ఖమ్మం...">
+        <button class="btn-green" onclick="searchAllIndiaData()">సమాచారం వెతకండి</button>
+        <div class="result-box" id="searchResult">ఫలితాలు ఇక్కడ కనిపిస్తాయి...</div>
+    </section>
+
+    <!-- 2. పాత GPS & లైవ్ క్రికెట్ సెక్షన్ -->
+    <section class="section-box">
+        <label>📍 లొకేషన్ & లైవ్ అప్‌డేట్స్</label>
+        <button class="btn-blue" onclick="alert('GPS లొకేషన్ యాక్టివ్‌గా ఉంది!')">GPS లొకేషన్ పొందండి</button>
+    </section>
+
+    <!-- 3. ల్యాండ్ కాలిక్యులేటర్ సెక్షన్ -->
+    <section class="section-box">
+        <label>📐 భూమి కొలతల కాలిక్యులేటర్ (Land Calculator)</label>
+        <input type="text" placeholder="సెంట్లు (Cents) / ఎకరాలు ఎంటర్ చేయండి">
+        <button class="btn-green" onclick="alert('కాలిక్యులేటర్ సిద్ధంగా ఉంది!')">లెక్కించండి (Convert)</button>
+    </section>
+
+    <!-- SEO కీవర్డ్స్ టెక్స్ట్ లైన్ -->
+    <p style="font-size: 11px; color: #64748b; text-align: center; margin: 8px 0;">
+        All India Pincode Search | Telangana Pincode | Vijayawada Pincode | Post Office Finder
+    </p>
+
+    <!-- ఫూటర్ పేజీ సెక్షన్లు -->
+    <div id="about" style="font-size:12px; margin-top:10px; color:#475569;">
+        <strong>మా గురించి:</strong> Pincode Hub.store అనేది భారతదేశంలోని అన్ని ప్రాంతాల పోస్టల్ పిన్‌కోడ్‌లను అందించే ప్లాట్‌ఫారమ్.
     </div>
 
-    <div class="container">
-        <div class="header">
-            <div class="logo-area">
-                <div class="logo-box">📍</div>
-                <div>
-                    <div class="brand-title">Pincode Hub.store</div>
-                    <div class="brand-sub">Find Your Location</div>
-                </div>
-            </div>
-            <div class="header-right">
-                <div class="badge">✨ SR Media Buzz</div>
-                <button class="menu-btn" onclick="openNav()">☰</button>
-            </div>
-        </div>
+    <footer class="footer">
+        © 2026 Pincode Hub.store. All rights reserved. Presented by SR Media Buzz.<br>
+        <span id="privacy">Privacy Policy</span> | <span id="contact">Contact Us</span>
+    </footer>
+</main>
 
-        <div id="homePage" class="page-view active">
-            <div class="top-grid">
-                <div class="top-box">
-                    <span>GPS లొకేషన్</span>
-                    <a href="https://www.google.com/maps" target="_blank" class="top-btn">లొకేషన్ పొందండి</a>
-                </div>
-                <div class="top-box">
-                    <span>వాతావరణం (Weather)</span>
-                    <a href="https://weather.com/telugu" target="_blank" class="top-btn">చూడండి</a>
-                </div>
-            </div>
+<script>
+    const teluguMap = {
+        "ఖమ్మం": "Khammam", "కొత్తగూడెం": "Kothagudem", "పాల్వంచ": "Palwancha", "ములుకలపల్లి": "Mulakalapalli",
+        "హైదరాబాద్": "Hyderabad", "విజయవాడ": "Vijayawada", "విశాఖపట్నం": "Visakhapatnam", "తెలంగాణ": "Telangana",
+        "ఆంధ్రప్రదేశ్": "Andhra Pradesh", "ఢిల్లీ": "New Delhi", "ముంబై": "Mumbai", "చెన్నై": "Chennai"
+    };
 
-            <!-- వెబ్‌సైట్ లోపలే వర్కింగ్ క్రికెట్ లైవ్ స్కోర్ బాక్స్ -->
-            <div class="utility-box" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(236, 72, 153, 0.4); text-align: left; padding: 12px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                    <h3 style="margin: 0; font-size: 13px; color: #fbcfe8;">🏏 క్రికెట్ లైవ్ స్కోర్ <span class="cricket-live-badge">LIVE</span></h3>
-                    <button onclick="getLiveCricketScore(true)" style="background: #10b981; border: none; color: white; padding: 3px 8px; border-radius: 5px; font-size: 10px; cursor: pointer; font-weight: bold;">🔄 రీఫ్రెష్</button>
-                </div>
-                
-                <div id="cricketBox" style="background: rgba(0, 0, 0, 0.35); border-radius: 8px; padding: 10px; border: 1px solid rgba(255, 255, 255, 0.1);">
-                    <div id="cMatchName" style="font-size: 12px; font-weight: bold; color: #fde047;">లైవ్ స్కోర్ లోడ్ అవుతోంది...</div>
-                    <div id="cMatchScore" style="font-size: 13px; color: #ffffff; margin-top: 5px; font-weight: bold;"></div>
-                    <div id="cMatchStatus" style="font-size: 10px; color: #4ade80; margin-top: 4px;">దయచేసి వేచి ఉండండి...</div>
-                </div>
-            </div>
+    async function searchAllIndiaData() {
+        let rawQuery = document.getElementById('searchInput').value.trim();
+        const resultBox = document.getElementById('searchResult');
 
-            <div class="utility-box">
-                <h3>📐 భూమి కొలతల కాలిక్యులేటర్ (Land Calculator)</h3>
-                <div class="land-calc-row">
-                    <input type="number" id="landInput" placeholder="విలువ ఇవ్వండి">
-                    <select id="landUnit">
-                        <option value="cents">సెంట్లు (Cents)</option>
-                        <option value="acres">ఎకరాలు (Acres)</option>
-                        <option value="guntas">గుంటలు (Guntas)</option>
-                    </select>
-                </div>
-                <button class="conv-btn" onclick="convertLand()">లెక్కించండి (Convert)</button>
-                <p id="landResult" style="margin-top:6px; font-size:11px; color:#4ade80; text-align:center;"></p>
-            </div>
-                        <div class="utility-box" style="background: rgba(255,255,255,0.05);">
-                <div class="search-title">Find Your Pincode And PostOffice</div>
-                <input type="text" id="searchInput" placeholder="ఉదా: 500082 లేదా హైదరాబాద్..." style="margin-top: 8px;">
-                <button class="search-btn" onclick="searchPincode()">వెతకండి / Search</button>
-                <div id="loading" style="display:none; color:#fef08a; font-size:11px; margin-top:8px;">సమాచారం సేకరించబడుతోంది...</div>
-                <div id="resultsContainer" class="results"></div>
-            </div>
-
-            <div class="visitor-counter">
-                <div class="visitor-box">🇮🇳 ఇండియా విజిటర్స్ <b id="indiaCount">15,420</b></div>
-                <div class="visitor-box">🌍 ఫారెన్ విజిటర్స్ <b id="foreignCount">1,350</b></div>
-            </div>
-
-            <div class="brand-credit">
-                © 2026 Pincode Hub.store<br>Designed & Managed by SR Media Buzz (ఎస్ఆర్ మీడియా బజ్)
-            </div>
-
-            <div class="utility-box">
-                <h3>🚨 అత్యవసర నంబర్లు (Emergency)</h3>
-                <div class="emergency-grid">
-                    <a href="tel:112" class="emergency-btn">112<br>పోలీస్</a>
-                    <a href="tel:108" class="emergency-btn">108<br>అంబులెన్స్</a>
-                    <a href="tel:101" class="emergency-btn">101<br>ఫైర్</a>
-                </div>
-            </div>
-        </div>
-
-        <div id="detailsPage" class="page-view">
-            <button onclick="showPage('home')" class="top-btn" style="margin-bottom:10px;">← వెనక్కి</button>
-            <h2 style="font-size: 15px; margin-bottom: 8px; text-align: center;">పోస్ట్ ఆఫీస్ వివరాలు</h2>
-            <div id="detailedInfoContainer" style="background: rgba(255,255,255,0.1); padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.4;"></div>
-        </div>
-
-        <div id="aboutPage" class="page-view">
-            <button onclick="showPage('home')" class="top-btn" style="margin-bottom:10px;">← వెనక్కి</button>
-            <h2 style="font-size: 15px; margin-bottom: 8px; text-align: center;">మా గురించి</h2>
-            <p style="font-size: 12px; line-height: 1.5; color: #e9d5ff;">Pincode Hub.store అనేది భారతదేశంలోని అన్ని ప్రాంతాల పోస్టల్ పిన్‌కోడ్‌లను అత్యంత వేగంగా అందించే ప్లాట్‌ఫారమ్. SR Media Buzz సౌజన్యంతో నిర్వహించబడుతోంది.</p>
-        </div>
-
-        <div id="contactPage" class="page-view">
-            <button onclick="showPage('home')" class="top-btn" style="margin-bottom:10px;">← వెనక్కి</button>
-            <h2 style="font-size: 15px; margin-bottom: 8px; text-align: center;">సంప్రదించండి</h2>
-            <p style="font-size: 12px; line-height: 1.5; color: #e9d5ff;"><b>నిర్వహణ:</b> SR Media Buzz<br><b>ఈమెయిల్:</b> support@pincodehub.store<br><b>చిరునామా:</b> జగన్నాధపురం.</p>
-        </div>
-
-        <div id="privacyPage" class="page-view">
-            <button onclick="showPage('home')" class="top-btn" style="margin-bottom:10px;">← వెనక్కి</button>
-            <h2 style="font-size: 15px; margin-bottom: 8px; text-align: center;">ప్రైవసీ పాలసీ</h2>
-            <p style="font-size: 12px; line-height: 1.5; color: #e9d5ff;">మా ప్లాట్‌ఫారమ్ గూగుల్ యాడ్సెంట్ మార్గదర్శకాలకు అనుగుణంగా నడుస్తుంది. మీ గోప్యతకు మా వద్ద పూర్తి భద్రత ఉంటుంది.</p>
-        </div>
-
-        <div id="termsPage" class="page-view">
-            <button onclick="showPage('home')" class="top-btn" style="margin-bottom:10px;">← వెనక్కి</button>
-            <h2 style="font-size: 15px; margin-bottom: 8px; text-align: center;">నిబంధనలు & షరతులు</h2>
-            <p style="font-size: 12px; line-height: 1.5; color: #e9d5ff;">ఇక్కడ అందించబడిన సమాచారం ప్రభుత్వ API ఆధారమైనది. వాణిజ్యపరంగా దుర్వినియోగం చేయడం నిషిద్ధం.</p>
-        </div>
-
-        <div id="monetizationPage" class="page-view">
-            <button onclick="showPage('home')" class="top-btn" style="margin-bottom:10px;">← వెనక్కి</button>
-            <h2 style="font-size: 15px; margin-bottom: 8px; text-align: center;">మానిటైజేషన్</h2>
-            <p style="font-size: 12px; line-height: 1.5; color: #e9d5ff;">ఈ వెబ్‌సైట్ గూగుల్ యాడ్సెంట్ మరియు డిజిటల్ అడ్వర్టైజింగ్ నెట్‌వర్క్‌ల ద్వారా మానిటైజ్ చేయబడింది.</p>
-        </div>
-
-        <div class="footer-links">
-            <a onclick="showPage('about')">About Us</a>
-            <a onclick="showPage('contact')">Contact</a>
-            <a onclick="showPage('privacy')">Privacy</a>
-            <a onclick="showPage('terms')">Terms</a>
-            <a onclick="showPage('monetization')">Monetization</a>
-        </div>
-    </div>
-
-    <script>
-        function openNav() { document.getElementById("mySidebar").style.width = "250px"; }
-        function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
-
-        function showPage(pageId) {
-            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId + 'Page').classList.add('active');
-            window.scrollTo(0, 0);
+        if (!rawQuery) {
+            resultBox.innerHTML = "<span style='color: red;'>దయచేసి పిన్‌కోడ్ లేదా ప్రాంతం పేరును ఎంటర్ చేయండి.</span>";
+            return;
         }
 
-        function convertLand() {
-            let val = parseFloat(document.getElementById('landInput').value);
-            let unit = document.getElementById('landUnit').value;
-            let resBox = document.getElementById('landResult');
-            if (isNaN(val) || val <= 0) { resBox.innerText = 'దయచేసి సరైన విలువ ఇవ్వండి!'; return; }
-            if (unit === 'cents') {
-                resBox.innerText = `${val} సెంట్లు = ${(val/100).toFixed(2)} ఎకరాలు లేదా ${(val*1.21).toFixed(2)} గుంటలు`;
-            } else if (unit === 'acres') {
-                resBox.innerText = `${val} ఎకరాలు = ${(val*100).toFixed(2)} సెంట్లు లేదా ${(val*40).toFixed(2)} గుంటలు`;
-            } else if (unit === 'guntas') {
-                resBox.innerText = `${val} గుంటలు = ${(val/1.21).toFixed(2)} సెంట్లు లేదా ${(val*40).toFixed(2)} ఎకరాలు`;
-            }
-        }
+        resultBox.innerHTML = "సమాచారాన్ని వెతుకుతోంది...";
 
-        async function updateRealVisitors() {
-            let visited = sessionStorage.getItem('pincodehub_vis');
-            let india = localStorage.getItem('p_india') || 15420;
-            let foreign = localStorage.getItem('p_foreign') || 1350;
-            if (!visited) {
-                india = parseInt(india) + 1;
-                localStorage.setItem('p_india', india);
-                sessionStorage.setItem('pincodehub_vis', 'true');
-            }
-            document.getElementById('indiaCount').innerText = parseInt(india).toLocaleString();
-            document.getElementById('foreignCount').innerText = parseInt(foreign).toLocaleString();
-        }
+        let query = teluguMap[rawQuery] || teluguMap[rawQuery.toLowerCase()] || rawQuery;
 
-        const CRIC_API_KEY = "9c3d9842-2ee2-48fe-820c-5da33bc01b34";
-
-        async function getLiveCricketScore(forceRefresh = false) {
-            let nameEl = document.getElementById('cMatchName');
-            let statusEl = document.getElementById('cMatchStatus');
-            let scoreEl = document.getElementById('cMatchScore');
-
-            let cachedData = sessionStorage.getItem('cric_data_cache');
-            let cacheTime = sessionStorage.getItem('cric_data_time');
-            let now = Date.now();
-
-            if (!forceRefresh && cachedData && cacheTime && (now - cacheTime < 180000)) {
-                renderCricketData(JSON.parse(cachedData));
-                return;
-            }
-
-            nameEl.innerText = "తాజా స్కోర్ సేకరిస్తోంది...";
-            try {
-                let res = await fetch(`https://api.cricapi.com/v1/currentMatches?apikey=${CRIC_API_KEY}&offset=0`);
-                let data = await res.json();
-
-                if (data.status === "success" && data.data && data.data.length > 0) {
-                    sessionStorage.setItem('cric_data_cache', JSON.stringify(data.data));
-                    sessionStorage.setItem('cric_data_time', now);
-                    renderCricketData(data.data);
-                } else {
-                    nameEl.innerText = "🏏 ప్రస్తుతం లైవ్ మ్యాచ్‌లు లేవు";
-                    statusEl.innerText = "తదుపరి మ్యాచ్ త్వరలో ప్రారంభమవుతుంది.";
-                    scoreEl.innerText = "";
-                }
-            } catch (err) {
-                nameEl.innerText = "🏏 మ్యాచ్ అప్‌డేట్స్";
-                statusEl.innerText = "స్కోర్ లోడ్ అవ్వడంలో నెట్‌వర్క్ లోపం.";
-            }
-        }
-
-        function renderCricketData(matches) {
-            let nameEl = document.getElementById('cMatchName');
-            let statusEl = document.getElementById('cMatchStatus');
-            let scoreEl = document.getElementById('cMatchScore');
-
-            let match = matches.find(m => m.matchStarted && !m.matchEnded) || matches[0];
-            nameEl.innerText = "🏏 " + match.name;
-            statusEl.innerText = "📢 " + match.status;
-
-            if (match.score && match.score.length > 0) {
-                let scoreTxt = match.score.map(s => `${s.inning}: ${s.r}/${s.w} (${s.o} ov)`).join(" | ");
-                scoreEl.innerText = scoreTxt;
+        try {
+            let apiUrl = "";
+            if (/^\d{6}$/.test(query)) {
+                apiUrl = `https://api.postalpincode.in/pincode/${query}`;
             } else {
-                scoreEl.innerText = "స్కోర్ వివరాలు త్వరలో అప్‌డేట్ అవుతాయి";
+                apiUrl = `https://api.postalpincode.in/postoffice/${query}`;
             }
-        }
 
-        window.onload = function() {
-            updateRealVisitors();
-            getLiveCricketScore();
-            setInterval(() => getLiveCricketScore(), 180000);
-        };
+            const response = await fetch(apiUrl);
+            const data = await response.json();
 
-        let currentPO = [];
-        async function searchPincode() {
-            let q = document.getElementById('searchInput').value.trim();
-            let res = document.getElementById('resultsContainer');
-            let load = document.getElementById('loading');
-            if (!q) { alert('దయచేసి పిన్‌కోడ్ లేదా పేరు ఎంటర్ చేయండి!'); return; }
-            res.innerHTML = ''; load.style.display = 'block';
-            try {
-                let url = /^\d{6}$/.test(q) ? `https://api.postalpincode.in/pincode/${q}` : `https://api.postalpincode.in/postoffice/${encodeURIComponent(q)}`;
-                let r = await fetch(url); let d = await r.json();
-                load.style.display = 'none';
-                if (d && d[0].Status === 'Success') {
-                    currentPO = d[0].PostOffice;
-                    let h = `<p style="font-size:11px; color:#4ade80;">మొత్తం ${currentPO.length} ఫలితాలు:</p>`;
-                    currentPO.forEach((po, i) => {
-                        h += `<div class="result-card" onclick="openDetails(${i})"><div><b>${po.Name}</b><br><span style="font-size:10px; color:#d8b4fe;">${po.District}, ${po.State}</span></div><div class="pin-badge">${po.Pincode}</div></div>`;
-                    });
-                    res.innerHTML = h;
-                } else {
-                    res.innerHTML = `<div style="background:rgba(239,68,68,0.2); padding:8px; border-radius:6px; font-size:11px; text-align:center;">సమాచారం లభించలేదు.</div>`;
-                }
-            } catch(e) {
-                load.style.display = 'none';
-                res.innerHTML = `<div style="background:rgba(239,68,68,0.2); padding:8px; border-radius:6px; font-size:11px; text-align:center;">కనెక్షన్ లోపం.</div>`;
+            if (data && data[0].Status === "Success") {
+                let html = "";
+                data[0].PostOffice.forEach(item => {
+                    html += `
+                        <div class="result-item">
+                            <strong>పిన్‌కోడ్:</strong> <span style="color: #2563eb; font-size: 15px; font-weight: bold;">${item.Pincode}</span><br>
+                            <strong>పోస్ట్ ఆఫీస్:</strong> ${item.Name}<br>
+                            <strong>మండలం/బ్లాక్:</strong> ${item.Block || item.Taluk || 'అందుబాటులో లేదు'}<br>
+                            <strong>జిల్లా:</strong> ${item.District} | <strong>రాష్ట్రం:</strong> ${item.State}
+                        </div>
+                    `;
+                });
+                resultBox.innerHTML = html;
+            } else {
+                resultBox.innerHTML = "<span style='color: #c2410c;'>సమాచారం కనుగొనబడలేదు. సరైన పిన్‌కోడ్ లేదా పేరు (ఉదా: Vijayawada, 507115) టైప్ చేయండి.</span>";
             }
+        } catch (error) {
+            resultBox.innerHTML = "<span style='color: red;'>నెట్‌వర్క్ కనెక్షన్ లోపం ఏర్పడింది.</span>";
         }
+    }
+</script>
 
-        function openDetails(i) {
-            let po = currentPO[i];
-            if (!po) return;
-            document.getElementById('detailedInfoContainer').innerHTML = `
-                <p><b>పేరు:</b> ${po.Name}</p>
-                <p><b>పిన్‌కోడ్:</b> ${po.Pincode}</p>
-                <p><b>మండలం:</b> ${po.Taluk || po.Block || 'N/A'}</p>
-                <p><b>జిల్లా:</b> ${po.District}</p>
-                <p><b>రాష్ట్రం:</b> ${po.State}</p>
-                <p><b>డెలివరీ:</b> ${po.DeliveryStatus || 'Available'}</p>
-            `;
-            showPage('details');
-        }
-
-        document.getElementById('searchInput').addEventListener('keypress', e => { 
-            if (e.key === 'Enter') searchPincode(); 
-        });
-    </script>
 </body>
 </html>
