@@ -166,14 +166,6 @@
             border-left: 4px solid #10b981;
         }
 
-        .cricket-details-card {
-            background: #ffffff;
-            border: 2px solid #7c3aed;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 8px;
-        }
-
         .visitor-counter {
             background: #ecfdf5;
             border: 1px solid #a7f3d0;
@@ -208,7 +200,6 @@
 <body>
 
 <main class="main-container" id="home">
-    <!-- మెనూ బటన్లు -->
     <nav class="menu-bar">
         <a href="#home">🏠 హోమ్</a>
         <a href="#about">ℹ️ మా గురించి</a>
@@ -226,7 +217,6 @@
         భారతదేశంలోని అన్ని ప్రాంతాల పిన్‌కోడ్‌లు, <strong>Telangana Pincode</strong>, <strong>Vijayawada Pincode</strong> మరియు పోస్ట్ ఆఫీస్ వివరాలను (<strong>Post Office Finder</strong>) క్షణాల్లో కనుగొనండి.
     </div>
 
-    <!-- లైవ్ విజిటర్స్ కౌంటర్ -->
     <div class="visitor-counter">
         👥 <strong>Live Visitors:</strong> 
         <img src="https://hits.sh/pincodehub.store.svg?style=flat-square&label=Visitors&color=10b981&labelColor=065f46" alt="Live Visitors" style="vertical-align: middle;">
@@ -246,11 +236,15 @@
         <div class="result-box" id="gpsResult" style="display:none; margin-top:8px;"></div>
     </section>
 
-    <!-- 3. లైవ్ క్రికెట్ స్కోర్ & ఫుల్ డీటెయిల్స్ పేజ్ సెక్షన్ -->
+    <!-- 3. లైవ్ క్రికెట్ స్కోర్ విడ్జెట్ సెక్షన్ (యూజర్లు సైట్లోనే ఉండేలా లైవ్ స్కోర్ బోర్డ్) -->
     <section class="section-box" id="cricket">
-        <label>🏏 లైవ్ క్రికెట్ స్కోర్ & ఫుల్ మ్యాచ్ డీటెయిల్స్</label>
-        <button class="btn-purple" onclick="openCricketDetailsPage()">లైవ్ స్కోర్ & పూర్తి వివరాలు చూడండి</button>
-        <div class="result-box" id="cricketResult" style="display:none; margin-top:8px;"></div>
+        <label>🏏 లైవ్ క్రికెట్ స్కోర్ బోర్డ్ (Live Cricket Score)</label>
+        <div style="background: #ffffff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; text-align: center;">
+            <p style="font-size: 12px; color: #047857; margin: 0 0 8px 0; font-weight: bold;">🟢 మ్యాచ్ లైవ్ అప్‌డేట్స్ (Live Match Feed)</p>
+            <!-- స్పోర్ట్స్ విడ్జెట్ లేదా లైవ్ స్కోర్ ఫ్రేమ్ -->
+            <iframe src="https://cricketapi.pages.dev/" style="width: 100%; height: 220px; border: none; border-radius: 6px;" title="Live Cricket Score"></iframe>
+            <p style="font-size: 11px; color: #64748b; margin: 5px 0 0 0;">క్రికెట్ మ్యాచ్‌ల తాజా స్కోర్లు ఇక్కడ ఎప్పుడూ లైవ్‌లో అప్‌డేట్ అవుతుంటాయి.</p>
+        </div>
     </section>
 
     <!-- 4. భూమి కొలతల కాలిక్యులేటర్ (Land Calculator) -->
@@ -368,29 +362,7 @@
         }
     }
 
-    // 3. Live Cricket Details Page View Function
-    function openCricketDetailsPage() {
-        const cricketBox = document.getElementById('cricketResult');
-        cricketBox.style.display = 'block';
-        cricketBox.innerHTML = `
-            <div class="cricket-details-card">
-                <h3 style="margin: 0 0 8px 0; color: #7c3aed; font-size: 16px;">🏏 లైవ్ క్రికెట్ మ్యాచ్ పూర్తి వివరాలు (Live Scoreboard)</h3>
-                <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">తాజా అంతర్జాతీయ మరియు దేశీయ మ్యాచ్‌ల స్కోర్లు:</p>
-                
-                <div style="background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; margin-bottom: 8px;">
-                    <strong>🔥 ట్రెండింగ్ మ్యాచ్:</strong> లైవ్ క్రికెట్ అప్‌డేట్స్<br>
-                    • <strong>స్థితి:</strong> మ్యాచ్ జరుగుతోంది (Live)<br>
-                    • <strong>సమాచారం:</strong> క్రిక్ బజ్ / అధికారిక స్కోర్‌బోర్డ్ ప్రకారం నేటి మ్యాచ్‌ల లైవ్ కామెంటరీ మరియు పూర్తి స్కోర్ కార్డు కొరకు కింద ఇచ్చిన లింక్ చూడండి.
-                </div>
-
-                <a href="https://www.cricbuzz.com" target="_blank" style="display: block; background: #0284c7; color: white; text-align: center; padding: 8px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; margin-top: 8px;">
-                    🌐 పూర్తి లైవ్ స్కోర్ & కామెంటరీ చూడటానికి ఇక్కడ నొక్కండి (Cricbuzz)
-                </a>
-            </div>
-        `;
-    }
-
-    // 4. Land Calculator
+    // 3. Land Calculator
     function calculateLand() {
         let val = parseFloat(document.getElementById('landInput').value);
         const landBox = document.getElementById('landResult');
