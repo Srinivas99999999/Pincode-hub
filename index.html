@@ -98,7 +98,7 @@
             margin-bottom: 6px;
         }
 
-        input[type="text"] {
+        input[type="text"], input[type="number"], select {
             width: 100%;
             padding: 9px;
             font-size: 14px;
@@ -217,6 +217,7 @@
         భారతదేశంలోని అన్ని ప్రాంతాల పిన్‌కోడ్‌లు, <strong>Telangana Pincode</strong>, <strong>Vijayawada Pincode</strong> మరియు పోస్ట్ ఆఫీస్ వివరాలను (<strong>Post Office Finder</strong>) క్షణాల్లో కనుగొనండి.
     </div>
 
+    <!-- లైవ్ విజిటర్స్ కౌంటర్ -->
     <div class="visitor-counter">
         👥 <strong>Live Visitors:</strong> 
         <img src="https://hits.sh/pincodehub.store.svg?style=flat-square&label=Visitors&color=10b981&labelColor=065f46" alt="Live Visitors" style="vertical-align: middle;">
@@ -236,34 +237,51 @@
         <div class="result-box" id="gpsResult" style="display:none; margin-top:8px;"></div>
     </section>
 
-    <!-- 3. లైవ్ క్రికెట్ స్కోర్ విడ్జెట్ సెక్షన్ (యూజర్లు సైట్లోనే ఉండేలా లైవ్ స్కోర్ బోర్డ్) -->
+    <!-- 3. క్రికెట్ లైవ్ స్కోర్ అప్‌డేట్స్ & రన్-రేట్ కాలిక్యులేటర్ -->
     <section class="section-box" id="cricket">
-        <label>🏏 లైవ్ క్రికెట్ స్కోర్ బోర్డ్ (Live Cricket Score)</label>
-        <div style="background: #ffffff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; text-align: center;">
-            <p style="font-size: 12px; color: #047857; margin: 0 0 8px 0; font-weight: bold;">🟢 మ్యాచ్ లైవ్ అప్‌డేట్స్ (Live Match Feed)</p>
-            <!-- స్పోర్ట్స్ విడ్జెట్ లేదా లైవ్ స్కోర్ ఫ్రేమ్ -->
-            <iframe src="https://cricketapi.pages.dev/" style="width: 100%; height: 220px; border: none; border-radius: 6px;" title="Live Cricket Score"></iframe>
-            <p style="font-size: 11px; color: #64748b; margin: 5px 0 0 0;">క్రికెట్ మ్యాచ్‌ల తాజా స్కోర్లు ఇక్కడ ఎప్పుడూ లైవ్‌లో అప్‌డేట్ అవుతుంటాయి.</p>
+        <label>🏏 క్రికెట్ లైవ్ స్కోర్ అప్‌డేట్స్ & రన్-రేట్ కాలిక్యులేటర్</label>
+        <div style="background: #ffffff; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;">
+            <div style="background: #f3e8ff; padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 12px; color: #581c87;">
+                <strong>🔥 మ్యాచ్ సెంటర్:</strong> టార్గెట్ మరియు ప్రస్తుత స్కోర్ ఎంటర్ చేసి గెలుపు అవకాశాలు (Required Run Rate) లెక్కించండి!
+            </div>
+            
+            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                <input type="number" id="targetRuns" placeholder="టార్గెట్ రన్స్ (ఉదా: 180)">
+                <input type="number" id="currentRuns" placeholder="ప్రస్తుత రన్స్ (ఉదా: 110)">
+            </div>
+            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                <input type="number" id="totalOvers" placeholder="మొత్తం ఓవర్లు (ఉదా: 20)">
+                <input type="number" id="bowledOvers" placeholder="పూర్తయిన ఓవర్లు (ఉదా: 12)">
+            </div>
+            
+            <button class="btn-purple" onclick="calculateCricketStats()">రన్ రేట్ & గెలుపు లెక్కలు చూడండి</button>
+            <div class="result-box" id="cricketResult" style="display:none; margin-top:8px;"></div>
         </div>
     </section>
 
-    <!-- 4. భూమి కొలతల కాలిక్యులేటర్ (Land Calculator) -->
+    <!-- 4. అడ్వాన్స్‌డ్ భూమి కొలతల కాలిక్యులేటర్ (Land Calculator) -->
     <section class="section-box" id="calculator">
-        <label>📐 భూమి కొలతల కాలిక్యులేటర్ (Land Calculator)</label>
-        <input type="text" id="landInput" placeholder="సెంట్లు (Cents) లేదా గజాలు ఎంటర్ చేయండి">
-        <button class="btn-green" onclick="calculateLand()">లెక్కించండి (Convert)</button>
+        <label>📐 పూర్తి భూమి కొలతల కాలిక్యులేటర్ (తెలంగాణ & ఆంధ్రప్రదేశ్)</label>
+        <select id="landUnit">
+            <option value="cents">సెంట్లు (Cents) నుండి మార్చండి</option>
+            <option value="guntas">గుంటలు (Guntas) నుండి మార్చండి</option>
+            <option value="acres">ఎకరాలు (Acres) నుండి మార్చండి</option>
+            <option value="sqyards">గజాలు (Sq. Yards) నుండి మార్చండి</option>
+        </select>
+        <input type="number" id="landInput" placeholder="కొలత సంఖ్యను ఎంటర్ చేయండి (ఉదా: 5)">
+        <button class="btn-green" onclick="calculateLand()">అన్ని కొలతల్లోకి మార్చండి</button>
         <div class="result-box" id="landResult" style="display:none; margin-top:8px;"></div>
     </section>
 
     <!-- SEO కీవర్డ్స్ టెక్స్ట్ -->
     <p style="font-size: 11px; color: #64748b; text-align: center; margin: 8px 0;">
-        All India Pincode Search | Telangana Pincode | Vijayawada Pincode | Post Office Finder
+        All India Pincode Search | Telangana Pincode | Vijayawada Pincode | Post Office Finder | Land Measurement Calculator
     </p>
 
     <!-- మా గురించి (About Us) -->
     <div id="about" class="content-section">
         <strong>ℹ️ మా గురించి (About Us):</strong><br>
-        Pincode Hub.store అనేది భారతదేశంలోని అన్ని ప్రాంతాల పోస్టల్ పిన్‌కోడ్‌లు, జిపిఎస్ లొకేషన్, లైవ్ క్రికెట్ స్కోర్లు మరియు భూమి కొలతల సేవలను వేగంగా అందించే ప్రత్యేక డిజిటల్ వేదిక. ఎస్ఆర్ మీడియా బజ్ ఆధ్వర్యంలో నిర్వహించబడుతోంది.
+        Pincode Hub.store అనేది భారతదేశంలోని అన్ని ప్రాంతాల పోస్టల్ పిన్‌కోడ్‌లు, జిపిఎస్ లొకేషన్, క్రికెట్ రన్-రేట్ విశ్లేషణ మరియు భూమి కొలతల సేవలను వేగంగా అందించే ప్రత్యేక డిజిటల్ వేదిక. ఎస్ఆర్ మీడియా బజ్ ఆధ్వర్యంలో నిర్వహించబడుతోంది.
     </div>
 
     <!-- ప్రైవసీ పాలసీ (Privacy Policy) -->
@@ -362,9 +380,45 @@
         }
     }
 
-    // 3. Land Calculator
+    // 3. Cricket Calculator
+    function calculateCricketStats() {
+        let target = parseFloat(document.getElementById('targetRuns').value);
+        let current = parseFloat(document.getElementById('currentRuns').value);
+        let totalOvers = parseFloat(document.getElementById('totalOvers').value);
+        let bowledOvers = parseFloat(document.getElementById('bowledOvers').value);
+        const cricketBox = document.getElementById('cricketResult');
+        cricketBox.style.display = 'block';
+
+        if (isNaN(target) || isNaN(current) || isNaN(totalOvers) || isNaN(bowledOvers) || bowledOvers >= totalOvers) {
+            cricketBox.innerHTML = "<span style='color: red;'>దయచేసి అన్ని వివరాలు సరిగ్గా ఎంటర్ చేయండి.</span>";
+            return;
+        }
+
+        let runsNeeded = target - current;
+        let oversLeft = totalOvers - bowledOvers;
+        let ballsLeft = Math.round(oversLeft * 6);
+        let crr = (current / bowledOvers).toFixed(2);
+        let rrr = (runsNeeded / oversLeft).toFixed(2);
+
+        if (runsNeeded <= 0) {
+            cricketBox.innerHTML = `<strong style="color: #059669;">🎉 బ్యాటింగ్ జట్టు టార్గెట్ చేధించి విజయం సాధించింది!</strong>`;
+            return;
+        }
+
+        cricketBox.innerHTML = `
+            <div style="background: #ffffff; padding: 8px; border-radius: 6px; border-left: 4px solid #7c3aed;">
+                <strong>📊 మ్యాచ్ విశ్లేషణ:</strong><br>
+                • గెలవడానికి కావాల్సిన రన్స్: <strong style="color: #dc2626;">${runsNeeded} రన్స్</strong> (${ballsLeft} బంతుల్లో)<br>
+                • ప్రస్తుత రన్ రేట్ (CRR): <strong>${crr}</strong><br>
+                • కావాల్సిన రన్ రేట్ (RRR): <strong style="color: #2563eb;">${rrr}</strong>
+            </div>
+        `;
+    }
+
+    // 4. Land Calculator
     function calculateLand() {
         let val = parseFloat(document.getElementById('landInput').value);
+        let unit = document.getElementById('landUnit').value;
         const landBox = document.getElementById('landResult');
         landBox.style.display = 'block';
 
@@ -373,13 +427,26 @@
             return;
         }
 
-        let sqYards = val * 48.4; 
-        let acres = val / 100;    
+        let sqYards = 0;
+        if (unit === 'cents') sqYards = val * 48.4;
+        else if (unit === 'guntas') sqYards = val * 121;
+        else if (unit === 'acres') sqYards = val * 4840;
+        else if (unit === 'sqyards') sqYards = val;
+
+        let cents = sqYards / 48.4;
+        let guntas = sqYards / 121;
+        let acres = sqYards / 4840;
+        let sqFeet = sqYards * 9;
 
         landBox.innerHTML = `
-            <strong>కొలతల లెక్కలు:</strong><br>
-            • ${val} సెంట్లు = దాదాపు <strong>${sqYards.toFixed(2)}</strong> గజాలు (Sq Yards)<br>
-            • ${val} సెంట్లు = <strong>${acres.toFixed(3)}</strong> ఎకరాలు
+            <div style="background: #ffffff; padding: 8px; border-radius: 6px; border-left: 4px solid #10b981;">
+                <strong>📏 పూర్తి కొలతల వివరాలు:</strong><br>
+                • <strong>గజాలు (Sq. Yards):</strong> ${sqYards.toFixed(2)}<br>
+                • <strong>సెంట్లు (Cents):</strong> ${cents.toFixed(2)}<br>
+                • <strong>గుంటలు (Guntas):</strong> ${guntas.toFixed(2)}<br>
+                • <strong>ఎకరాలు (Acres):</strong> ${acres.toFixed(4)}<br>
+                • <strong>చదరపు అడుగులు (Sq. Feet):</strong> ${sqFeet.toFixed(0)}
+            </div>
         `;
     }
 </script>
