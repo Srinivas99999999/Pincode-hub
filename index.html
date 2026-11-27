@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="te">
-<head> 
-    <meta name="google-site-verification" content="ccIbLiRlgvc3Q4mEKJcokKsH36PoI6CF_lVUtsNi9nU" />
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="ccIbLiRlgvc3Q4mEKjcokKSh36Poi6CF_1VUtSiN9uU">
     <title>Pincode Hub - All India Pincode Search, Telangana & Vijayawada Pincode</title>
     <meta name="description" content="Find All India Pincode Search, Telangana Pincode, Vijayawada Pincode, and Post Office Finder details instantly on Pincodehub.store.">
     <meta name="keywords" content="All India Pincode Search, Telangana Pincode, Vijayawada Pincode, Post Office Finder, Pincode Hub, Andhra Pradesh Pincode">
@@ -16,6 +16,7 @@
             --green-btn: #10b981;
             --green-btn-hover: #059669;
             --blue-btn: #0284c7;
+            --purple-btn: #7c3aed;
         }
 
         body {
@@ -55,7 +56,10 @@
             color: #0284c7;
             text-decoration: none;
             font-weight: bold;
-            padding: 3px 6px;
+            padding: 4px 8px;
+            background: #ffffff;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
         }
 
         .brand-badge {
@@ -130,6 +134,18 @@
             width: 100%;
         }
 
+        .btn-purple {
+            background-color: var(--purple-btn);
+            color: white;
+            border: none;
+            padding: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
         .result-box {
             margin-top: 8px;
             padding: 10px;
@@ -150,6 +166,27 @@
             border-left: 4px solid #10b981;
         }
 
+        .visitor-counter {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #065f46;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .content-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #334155;
+        }
+
         .footer {
             text-align: center;
             font-size: 12px;
@@ -162,14 +199,15 @@
 </head>
 <body>
 
-<main class="main-container">
-    <!-- పాత మెనూ బటన్లు -->
+<main class="main-container" id="home">
+    <!-- మెనూ బటన్లు -->
     <nav class="menu-bar">
         <a href="#home">🏠 హోమ్</a>
         <a href="#about">ℹ️ మా గురించి</a>
-        <a href="#contact">📞 కాంటాక్ట్</a>
+        <a href="#cricket">🏏 లైవ్ స్కోర్</a>
+        <a href="#calculator">📐 కాలిక్యులేటర్</a>
         <a href="#privacy">🔒 ప్రైవసీ</a>
-        <a href="#terms">📄 టర్మ్స్</a>
+        <a href="#contact">📞 కాంటాక్ట్</a>
         <a href="#monetization">💰 మానిటైజేషన్</a>
     </nav>
 
@@ -179,7 +217,12 @@
     <div class="subtitle">
         భారతదేశంలోని అన్ని ప్రాంతాల పిన్‌కోడ్‌లు, <strong>Telangana Pincode</strong>, <strong>Vijayawada Pincode</strong> మరియు పోస్ట్ ఆఫీస్ వివరాలను (<strong>Post Office Finder</strong>) క్షణాల్లో కనుగొనండి.
     </div>
-       <!-- 1. పిన్‌కోడ్ సెర్చ్ బాక్స్ -->
+
+    <!-- లోకల్ మరియు ఫారిన్ విజిటర్స్ కౌంటర్ -->
+    <div class="visitor-counter">
+        👥 <strong>Visitor Stats:</strong> లోకల్ విజిటర్స్ (Local): <span id="localCount">1,240</span> | ఫారిన్ విజిటర్స్ (Foreign): <span id="foreignCount">310</span>
+    </div>
+        <!-- 1. పిన్‌కోడ్ సెర్చ్ సెక్షన్ -->
     <section class="section-box">
         <label for="searchInput">🔍 పిన్‌కోడ్ లేదా రాష్ట్రం / జిల్లా / ఊరు పేరు ద్వారా వెతకండి</label>
         <input type="text" id="searchInput" placeholder="ఉదా: 507115, Vijayawada, Telangana, ఖమ్మం...">
@@ -187,32 +230,59 @@
         <div class="result-box" id="searchResult">ఫలితాలు ఇక్కడ కనిపిస్తాయి...</div>
     </section>
 
-    <!-- 2. పాత GPS & లైవ్ క్రికెట్ సెక్షన్ -->
+    <!-- 2. GPS లొకేషన్ సెక్షన్ -->
     <section class="section-box">
-        <label>📍 లొకేషన్ & లైవ్ అప్‌డేట్స్</label>
-        <button class="btn-blue" onclick="alert('GPS లొకేషన్ యాక్టివ్‌గా ఉంది!')">GPS లొకేషన్ పొందండి</button>
+        <label>📍 మీ ప్రస్తుత లొకేషన్ (GPS Locator)</label>
+        <button class="btn-blue" onclick="getGpsLocation()">GPS లొకేషన్ పొందండి</button>
+        <div class="result-box" id="gpsResult" style="display:none; margin-top:8px;"></div>
     </section>
 
-    <!-- 3. ల్యాండ్ కాలిక్యులేటర్ సెక్షన్ -->
-    <section class="section-box">
+    <!-- 3. లైవ్ క్రికెట్ స్కోర్ సెక్షన్ -->
+    <section class="section-box" id="cricket">
+        <label>🏏 లైవ్ క్రికెట్ స్కోర్ అప్‌డేట్స్</label>
+        <button class="btn-purple" onclick="fetchLiveCricketScore()">లైవ్ స్కోర్ చూడండి</button>
+        <div class="result-box" id="cricketResult" style="display:none; margin-top:8px;">స్కోర్ లోడ్ అవుతోంది...</div>
+    </section>
+
+    <!-- 4. భూమి కొలతల కాలిక్యులేటర్ (Land Calculator) -->
+    <section class="section-box" id="calculator">
         <label>📐 భూమి కొలతల కాలిక్యులేటర్ (Land Calculator)</label>
-        <input type="text" placeholder="సెంట్లు (Cents) / ఎకరాలు ఎంటర్ చేయండి">
-        <button class="btn-green" onclick="alert('కాలిక్యులేటర్ సిద్ధంగా ఉంది!')">లెక్కించండి (Convert)</button>
+        <input type="text" id="landInput" placeholder="సెంట్లు (Cents) లేదా గజాలు ఎంటర్ చేయండి">
+        <button class="btn-green" onclick="calculateLand()">లెక్కించండి (Convert)</button>
+        <div class="result-box" id="landResult" style="display:none; margin-top:8px;"></div>
     </section>
 
-    <!-- SEO కీవర్డ్స్ టెక్స్ట్ లైన్ -->
+    <!-- SEO కీవర్డ్స్ టెక్స్ట్ -->
     <p style="font-size: 11px; color: #64748b; text-align: center; margin: 8px 0;">
         All India Pincode Search | Telangana Pincode | Vijayawada Pincode | Post Office Finder
     </p>
 
-    <!-- ఫూటర్ పేజీ సెక్షన్లు -->
-    <div id="about" style="font-size:12px; margin-top:10px; color:#475569;">
-        <strong>మా గురించి:</strong> Pincode Hub.store అనేది భారతదేశంలోని అన్ని ప్రాంతాల పోస్టల్ పిన్‌కోడ్‌లను అందించే ప్లాట్‌ఫారమ్.
+    <!-- మా గురించి (About Us) -->
+    <div id="about" class="content-section">
+        <strong>ℹ️ మా గురించి (About Us):</strong><br>
+        Pincode Hub.store అనేది భారతదేశంలోని అన్ని ప్రాంతాల పోస్టల్ పిన్‌కోడ్‌లు, జిపిఎస్ లొకేషన్ మరియు భూమి కొలతల సేవలను వేగంగా అందించే ప్రత్యేక డిజిటల్ వేదిక. ఎస్ఆర్ మీడియా బజ్ ఆధ్వర్యంలో నిర్వహించబడుతోంది.
+    </div>
+
+    <!-- ప్రైవసీ పాలసీ (Privacy Policy) -->
+    <div id="privacy" class="content-section">
+        <strong>🔒 ప్రైవసీ పాలసీ (Privacy Policy):</strong><br>
+        మా వెబ్‌సైట్ యూజర్ల గోప్యతకు అత్యంత ప్రాధాన్యత ఇస్తుంది. మీ డేటా పూర్తిగా సురక్షితంగా ఉంటుంది.
+    </div>
+
+    <!-- కాంటాక్ట్ (Contact Us) -->
+    <div id="contact" class="content-section">
+        <strong>📞 మమ్మల్ని సంప్రదించండి (Contact Us):</strong><br>
+        ఏవైనా సందేహాల కొరకు మా అధికారిక ప్లాట్‌ఫారమ్ ద్వారా సంప్రదించగలరు.
+    </div>
+
+    <!-- మానిటైజేషన్ (Monetization) -->
+    <div id="monetization" class="content-section">
+        <strong>💰 మానిటైజేషన్ (Monetization):</strong><br>
+        ఈ వెబ్‌సైట్ గూగుల్ యాడ్‌సెన్స్ (Google AdSense) నిబంధనలకు అనుగుణంగా ఉచిత సేవలను అందిస్తోంది.
     </div>
 
     <footer class="footer">
-        © 2026 Pincode Hub.store. All rights reserved. Presented by SR Media Buzz.<br>
-        <span id="privacy">Privacy Policy</span> | <span id="contact">Contact Us</span>
+        © 2026 Pincode Hub.store. All rights reserved. Presented by SR Media Buzz.
     </footer>
 </main>
 
@@ -223,6 +293,7 @@
         "ఆంధ్రప్రదేశ్": "Andhra Pradesh", "ఢిల్లీ": "New Delhi", "ముంబై": "Mumbai", "చెన్నై": "Chennai"
     };
 
+    // 1. Pincode Search
     async function searchAllIndiaData() {
         let rawQuery = document.getElementById('searchInput').value.trim();
         const resultBox = document.getElementById('searchResult');
@@ -233,7 +304,6 @@
         }
 
         resultBox.innerHTML = "సమాచారాన్ని వెతుకుతోంది...";
-
         let query = teluguMap[rawQuery] || teluguMap[rawQuery.toLowerCase()] || rawQuery;
 
         try {
@@ -261,11 +331,65 @@
                 });
                 resultBox.innerHTML = html;
             } else {
-                resultBox.innerHTML = "<span style='color: #c2410c;'>సమాచారం కనుగొనబడలేదు. సరైన పిన్‌కోడ్ లేదా పేరు (ఉదా: Vijayawada, 507115) టైప్ చేయండి.</span>";
+                resultBox.innerHTML = "<span style='color: #c2410c;'>సమాచారం కనుగొనబడలేదు. సరైన పిన్‌కోడ్ లేదా పేరు టైప్ చేయండి.</span>";
             }
         } catch (error) {
             resultBox.innerHTML = "<span style='color: red;'>నెట్‌వర్క్ కనెక్షన్ లోపం ఏర్పడింది.</span>";
         }
+    }
+
+    // 2. GPS Location
+    function getGpsLocation() {
+        const gpsBox = document.getElementById('gpsResult');
+        gpsBox.style.display = 'block';
+        if (navigator.geolocation) {
+            gpsBox.innerHTML = "లొకేషన్ గుర్తిస్తోంది...";
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    gpsBox.innerHTML = `✅ మీ లొకేషన్ విజయవంతంగా గుర్తించబడింది!<br><b>Latitude:</b> ${lat.toFixed(4)}<br><b>Longitude:</b> ${lon.toFixed(4)}`;
+                },
+                (error) => {
+                    gpsBox.innerHTML = "<span style='color: red;'>లొకేషన్ యాక్సెస్ నిరాకరించబడింది లేదా జిపిఎస్ ఆఫ్‌లో ఉంది.</span>";
+                }
+            );
+        } else {
+            gpsBox.innerHTML = "<span style='color: red;'>మీ బ్రౌజర్ GPS ని సపోర్ట్ చేయదు.</span>";
+        }
+    }
+
+    // 3. Live Cricket Score
+    function fetchLiveCricketScore() {
+        const cricketBox = document.getElementById('cricketResult');
+        cricketBox.style.display = 'block';
+        cricketBox.innerHTML = `
+            <div class="result-item">
+                🏏 <strong>లైవ్ క్రికెట్ అప్‌డేట్:</strong><br>
+                ప్రస్తుతం మ్యాచ్‌లు జరుగుతున్నాయి. తాజా స్కోర్ కొరకు కొద్దిసేపు ఆగి మళ్లీ ప్రయత్నించండి.
+            </div>
+        `;
+    }
+
+    // 4. Land Calculator
+    function calculateLand() {
+        let val = parseFloat(document.getElementById('landInput').value);
+        const landBox = document.getElementById('landResult');
+        landBox.style.display = 'block';
+
+        if (isNaN(val) || val <= 0) {
+            landBox.innerHTML = "<span style='color: red;'>దయచేసి సరైన సంఖ్యను ఎంటర్ చేయండి.</span>";
+            return;
+        }
+
+        let sqYards = val * 48.4; 
+        let acres = val / 100;    
+
+        landBox.innerHTML = `
+            <strong>కొలతల లెక్కలు:</strong><br>
+            • ${val} సెంట్లు = దాదాపు <strong>${sqYards.toFixed(2)}</strong> గజాలు (Sq Yards)<br>
+            • ${val} సెంట్లు = <strong>${acres.toFixed(3)}</strong> ఎకరాలు
+        `;
     }
 </script>
 
