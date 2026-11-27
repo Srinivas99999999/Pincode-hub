@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-    <meta name="google-site-verification" content="ccIbLiRlgvc3Q4mEKJcokKsH36PoI6CF_lVUtsNi9nU" />
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="ccIbLiRlgvc3Q4mEKjcokKSh36Poi6CF_1VUtSiN9uU">
     <title>Pincode Hub - All India Pincode Search, Telangana & Vijayawada Pincode</title>
@@ -153,17 +153,25 @@
             border-radius: 6px;
             font-size: 13px;
             color: #334155;
-            max-height: 200px;
+            max-height: 250px;
             overflow-y: auto;
         }
 
         .result-item {
             background: #ffffff;
             border: 1px solid #cbd5e1;
-            padding: 8px;
+            padding: 10px;
             border-radius: 6px;
             margin-bottom: 6px;
             border-left: 4px solid #10b981;
+        }
+
+        .cricket-details-card {
+            background: #ffffff;
+            border: 2px solid #7c3aed;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 8px;
         }
 
         .visitor-counter {
@@ -218,11 +226,11 @@
         భారతదేశంలోని అన్ని ప్రాంతాల పిన్‌కోడ్‌లు, <strong>Telangana Pincode</strong>, <strong>Vijayawada Pincode</strong> మరియు పోస్ట్ ఆఫీస్ వివరాలను (<strong>Post Office Finder</strong>) క్షణాల్లో కనుగొనండి.
     </div>
 
-    <!-- లోకల్ మరియు ఫారిన్ విజిటర్స్ కౌంటర్ -->
+    <!-- లైవ్ విజిటర్స్ కౌంటర్ -->
     <div class="visitor-counter">
-    👥 <strong>Live Visitors:</strong> 
-    <img src="https://hits.sh/pincodehub.store.svg?style=flat-square&label=Visitors&color=10b981&labelColor=065f46" alt="Live Visitors" style="vertical-align: middle;">
-    </div> 
+        👥 <strong>Live Visitors:</strong> 
+        <img src="https://hits.sh/pincodehub.store.svg?style=flat-square&label=Visitors&color=10b981&labelColor=065f46" alt="Live Visitors" style="vertical-align: middle;">
+    </div>
         <!-- 1. పిన్‌కోడ్ సెర్చ్ సెక్షన్ -->
     <section class="section-box">
         <label for="searchInput">🔍 పిన్‌కోడ్ లేదా రాష్ట్రం / జిల్లా / ఊరు పేరు ద్వారా వెతకండి</label>
@@ -238,11 +246,11 @@
         <div class="result-box" id="gpsResult" style="display:none; margin-top:8px;"></div>
     </section>
 
-    <!-- 3. లైవ్ క్రికెట్ స్కోర్ సెక్షన్ -->
+    <!-- 3. లైవ్ క్రికెట్ స్కోర్ & ఫుల్ డీటెయిల్స్ పేజ్ సెక్షన్ -->
     <section class="section-box" id="cricket">
-        <label>🏏 లైవ్ క్రికెట్ స్కోర్ అప్‌డేట్స్</label>
-        <button class="btn-purple" onclick="fetchLiveCricketScore()">లైవ్ స్కోర్ చూడండి</button>
-        <div class="result-box" id="cricketResult" style="display:none; margin-top:8px;">స్కోర్ లోడ్ అవుతోంది...</div>
+        <label>🏏 లైవ్ క్రికెట్ స్కోర్ & ఫుల్ మ్యాచ్ డీటెయిల్స్</label>
+        <button class="btn-purple" onclick="openCricketDetailsPage()">లైవ్ స్కోర్ & పూర్తి వివరాలు చూడండి</button>
+        <div class="result-box" id="cricketResult" style="display:none; margin-top:8px;"></div>
     </section>
 
     <!-- 4. భూమి కొలతల కాలిక్యులేటర్ (Land Calculator) -->
@@ -261,7 +269,7 @@
     <!-- మా గురించి (About Us) -->
     <div id="about" class="content-section">
         <strong>ℹ️ మా గురించి (About Us):</strong><br>
-        Pincode Hub.store అనేది భారతదేశంలోని అన్ని ప్రాంతాల పోస్టల్ పిన్‌కోడ్‌లు, జిపిఎస్ లొకేషన్ మరియు భూమి కొలతల సేవలను వేగంగా అందించే ప్రత్యేక డిజిటల్ వేదిక. ఎస్ఆర్ మీడియా బజ్ ఆధ్వర్యంలో నిర్వహించబడుతోంది.
+        Pincode Hub.store అనేది భారతదేశంలోని అన్ని ప్రాంతాల పోస్టల్ పిన్‌కోడ్‌లు, జిపిఎస్ లొకేషన్, లైవ్ క్రికెట్ స్కోర్లు మరియు భూమి కొలతల సేవలను వేగంగా అందించే ప్రత్యేక డిజిటల్ వేదిక. ఎస్ఆర్ మీడియా బజ్ ఆధ్వర్యంలో నిర్వహించబడుతోంది.
     </div>
 
     <!-- ప్రైవసీ పాలసీ (Privacy Policy) -->
@@ -360,14 +368,24 @@
         }
     }
 
-    // 3. Live Cricket Score
-    function fetchLiveCricketScore() {
+    // 3. Live Cricket Details Page View Function
+    function openCricketDetailsPage() {
         const cricketBox = document.getElementById('cricketResult');
         cricketBox.style.display = 'block';
         cricketBox.innerHTML = `
-            <div class="result-item">
-                🏏 <strong>లైవ్ క్రికెట్ అప్‌డేట్:</strong><br>
-                ప్రస్తుతం మ్యాచ్‌లు జరుగుతున్నాయి. తాజా స్కోర్ కొరకు కొద్దిసేపు ఆగి మళ్లీ ప్రయత్నించండి.
+            <div class="cricket-details-card">
+                <h3 style="margin: 0 0 8px 0; color: #7c3aed; font-size: 16px;">🏏 లైవ్ క్రికెట్ మ్యాచ్ పూర్తి వివరాలు (Live Scoreboard)</h3>
+                <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">తాజా అంతర్జాతీయ మరియు దేశీయ మ్యాచ్‌ల స్కోర్లు:</p>
+                
+                <div style="background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; margin-bottom: 8px;">
+                    <strong>🔥 ట్రెండింగ్ మ్యాచ్:</strong> లైవ్ క్రికెట్ అప్‌డేట్స్<br>
+                    • <strong>స్థితి:</strong> మ్యాచ్ జరుగుతోంది (Live)<br>
+                    • <strong>సమాచారం:</strong> క్రిక్ బజ్ / అధికారిక స్కోర్‌బోర్డ్ ప్రకారం నేటి మ్యాచ్‌ల లైవ్ కామెంటరీ మరియు పూర్తి స్కోర్ కార్డు కొరకు కింద ఇచ్చిన లింక్ చూడండి.
+                </div>
+
+                <a href="https://www.cricbuzz.com" target="_blank" style="display: block; background: #0284c7; color: white; text-align: center; padding: 8px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; margin-top: 8px;">
+                    🌐 పూర్తి లైవ్ స్కోర్ & కామెంటరీ చూడటానికి ఇక్కడ నొక్కండి (Cricbuzz)
+                </a>
             </div>
         `;
     }
